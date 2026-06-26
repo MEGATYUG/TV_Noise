@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TV_Noise Документация</title>
+    <style>
+        :root {
+            /* Истинная светлая палитра Material You 3 (Фирменные цвета Google) */
+            --md-sys-color-background: #ffffff;
+            --md-sys-color-surface: #f8f9fa; 
+            --md-sys-color-surface-variant: #e9eef6; 
+            
+            /* Главные цвета Google */
+            --google-blue: #1a73e8;
+            --google-red: #ea4335;
+            --google-yellow: #fbbc05;
+            --google-green: #34a853;
+            
+            --md-sys-color-on-background: #1f1f1f;
+            --md-sys-color-on-surface: #1f1f1f;
+            --md-sys-color-on-surface-variant: #444746;
+            --md-sys-color-outline: #c4c7c5;
+        }
+
+        body {
+            background-color: var(--md-sys-color-background);
+            color: var(--md-sys-color-on-background);
+            font-family: "Google Sans", Roboto, system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 24px 0; 
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+
+            /* ЗАЩИТА ОТ ВЫДЕЛЕНИЯ ТЕКСТА НА ВСЕМ САЙТЕ */
+            -webkit-user-select: none; /* Safari */
+            -moz-user-select: none;    /* Firefox */
+            -ms-user-select: none;     /* IE10+ */
+            user-select: none;         /* Стандарт */
+        }
+
+        /* ГЛАВНЫЙ КОНТЕЙНЕР: СТРОГО 65% ОТ ВСЕГО ЭКРАНА С ЦЕНТРИРОВАНИЕМ */
+        .container-fluid {
+            width: 65%;
+            max-width: 65%;
+            margin: 0 auto; 
+            background-color: var(--md-sys-color-surface);
+            border-radius: 28px; 
+            padding: 40px;
+            box-sizing: border-box;
+            border: 1px solid var(--md-sys-color-outline);
+        }
+
+        header {
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--md-sys-color-outline);
+            padding-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .header-text {
+            max-width: 65%;
+        }
+
+        /* Кнопка-ссылка на основе 4.png */
+        .download-btn-link {
+            display: inline-block;
+            text-decoration: none;
+            width: fit-content;
+            cursor: pointer;
+            border-radius: 16px; 
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .download-btn-link img.btn-img {
+            display: block;
+            width: auto;
+            max-height: 56px; 
+            border-radius: 16px;
+            border: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .download-btn-link:hover {
+            transform: scale(1.04);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .download-btn-link:active {
+            transform: scale(0.98);
+        }
+
+        /* MD3 Suggestion Chip */
+        .md3-chip {
+            display: inline-flex;
+            align-items: center;
+            background-color: #ffffff;
+            color: var(--google-blue);
+            border: 1px solid var(--md-sys-color-outline);
+            padding: 6px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 36px; 
+            font-weight: 400;
+            margin: 0 0 12px 0;
+            color: var(--md-sys-color-on-surface);
+            letter-spacing: -0.5px;
+        }
+
+        .lead-text {
+            font-size: 16px;
+            color: var(--md-sys-color-on-surface-variant);
+            margin: 0;
+        }
+
+        h2 {
+            color: var(--md-sys-color-on-surface);
+            font-size: 24px;
+            font-weight: 400;
+            margin-top: 48px;
+            margin-bottom: 24px;
+        }
+
+        /* Сетка Google-карточек */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 48px;
+        }
+
+        .md3-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--md-sys-color-outline);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .card-blue strong { color: var(--google-blue); }
+        .card-blue { border-top: 4px solid var(--google-blue); }
+
+        .card-red strong { color: var(--google-red); }
+        .card-red { border-top: 4px solid var(--google-red); }
+
+        .card-green strong { color: var(--google-green); }
+        .card-green { border-top: 4px solid var(--google-green); }
+
+        .md3-card strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .md3-card p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+
+        .section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 48px 0;
+            padding-top: 32px;
+            border-top: 1px solid var(--md-sys-color-outline);
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .text-side {
+            width: 31%;
+            box-sizing: border-box;
+        }
+
+        .screenshot-title {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--md-sys-color-on-surface);
+            margin: 0 0 12px 0;
+        }
+
+        .screenshot-desc {
+            color: var(--md-sys-color-on-surface-variant);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .img-side-65 {
+            width: 65%;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .section-full {
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid var(--md-sys-color-outline);
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .img-full {
+            width: 100%;
+            margin-top: 24px;
+            box-sizing: border-box;
+        }
+
+        /* ЗАЩИТА ДЛЯ ВСЕХ КАРТИНОК НА САЙТЕ */
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 24px;
+            border: 1px solid var(--md-sys-color-outline);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.2s ease;
+
+            /* Блокировка переноса (drag-and-drop) на уровне браузера */
+            -webkit-user-drag: none; 
+            user-drag: none;
+            pointer-events: auto; /* Оставляем клики рабочими (для кнопки ссылки) */
+        }
+
+        img:not(.btn-img):hover {
+            box-shadow: 0 0 0 3px var(--google-yellow);
+        }
+
+        .footer {
+            margin-top: 80px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--md-sys-color-on-surface-variant);
+            text-align: center;
+            border-top: 1px solid var(--md-sys-color-outline);
+            padding-top: 32px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid" ondragstart="return false;">
+    <header>
+        <div class="header-text">
+            <div class="md3-chip">Утилита // TV_Noise.exe</div>
+            <h1>Программа TV_Noise</h1>
+            <p class="lead-text">Официальная светлая документация низкоуровневой утилиты для генерации телевизионного шума.</p>
+        </div>
+        
+        <a href="TV_Noise.7z" download="TV_Noise.7z" class="download-btn-link" title="Скачать утилиту">
+            <img src="4.png" alt="Скачать TV_Noise.7z" class="btn-img">
+        </a>
+    </header>
+
+    <h2>Архитектурные модули</h2>
+    <div class="features-grid">
+        <div class="md3-card card-blue">
+            <strong>Буферизация Ядра</strong>
+            <p>Программа TV_Noise производит циклическую запись случайных байтовых массивов напрямую в текстурные слои без участия стандартных кэш-функций интерпретатора.</p>
+        </div>
+        <div class="md3-card card-red">
+            <strong>Непрерывный Аудиостек</strong>
+            <p>Интегрированная звуковая подсистема генерирует чистый белый шум на лету, исключая любые повторяющиеся звуковые дорожки и аудио-петли.</p>
+        </div>
+        <div class="md3-card card-green">
+            <strong>Hardware NoFrame</strong>
+            <p>Экран вывода работает в режиме сквозного NoFrame-окна, предотвращая системные сбои фокуса Windows при экстренных прерываниях.</p>
+        </div>
+    </div>
+
+    <h2>Архив графического интерфейса</h2>
+
+    <div class="section">
+        <div class="text-side">
+            <p class="screenshot-title">Главный terminal</p>
+            <p class="screenshot-desc">Консольная панель управления программы TV_Noise. Отвечает за проверку видеодрайверов, безопасную обработку процессов и переход в конфигурационную среду.</p>
+        </div>
+        <div class="img-side-65">
+            <img src="Снимок экрана (132).png" alt="Главное меню TV_Noise">
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="text-side">
+            <p class="screenshot-title">Конфигуратор параметров</p>
+            <p class="screenshot-desc">Внутреннее меню конфигурации программы TV_Noise. Контролирует размерность пиксельной сетки (масштаб масштабирования), звуковые пакеты, лимиты FPS и цветовые режимы.</p>
+        </div>
+        <div class="img-side-65">
+            <img src="Снимок экрана (133).png" alt="Настройки TV_Noise">
+        </div>
+    </div>
+
+    <div class="section-full">
+        <p class="screenshot-title">Активный полноэкранный шум</p>
+        <p class="screenshot-desc">Режим генерации статических помех программы TV_Noise. Разворачивает высокоскоростное полотно случайных пикселей на всю площадь монитора. Прерывание процесса и мгновенный возврат в CMD назначены на клавишу ESC.</p>
+        <div class="img-full">
+            <img src="Снимок экрана (131).png" alt="Шум TV_Noise">
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>MEGATYUG</p>
+    </div>
+</div>
+
+</body>
+</html>
